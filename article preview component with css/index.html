@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <link rel="stylesheet" href="Sty.css">
+  <title>Frontend Mentor | Article preview component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="imgPart">
+      <img src="./images/drawers.jpg" alt="drawers picture" class="drawersImg">
+    </div>
+    <div class="textPart">
+      <p class="header">
+        Shift the overall look and feel by adding these wonderful 
+  touches to furniture in your home
+      </p>
+
+      <p class="discription">
+        Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting. I’ve got some simple tips to help you make any room feel complete.
+      </p>
+
+
+      <div class="bottomPart">
+        <div class="info">
+          <img src="./images/avatar-michelle.jpg" alt="profile picture" class="prof">
+          <div>
+            <p class="name">Michelle Appleton</p>
+            <p class="date">28 Jun 2020</p>
+          </div>
+        </div>
+
+
+        <div class="shareIcon">
+          <img src="./images/icon-share.svg" alt="share icon">
+          <div class="sharePart">
+            <p>share</p>
+            <img src="./images/icon-facebook.svg" alt="facebook icon">
+            <img src="./images/icon-twitter.svg" alt="twitter icon">
+            <img src="./images/icon-pinterest.svg" alt="pinterest icon">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="MobileShare">
+        <p>sharee</p>
+        <img src="./images/icon-facebook.svg" alt="facebook icon">
+        <img src="./images/icon-twitter.svg" alt="twitter icon">
+        <img src="./images/icon-pinterest.svg" alt="pinterest icon">
+        <div class="shareIcon2">
+          <img src="./images/icon-share.svg" alt="share icon">
+        </div>
+          
+      </div>
+      
+  
+    </div>
+    
+  </main>
+
+
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <script>
+    const shareBox = document.querySelector('.sharePart');
+    document.querySelector('.shareIcon').addEventListener('click', i => {
+      if(window.innerWidth > 500){
+        shareBox.classList.toggle('showed');
+      }
+      else {
+
+        console.log('moins');
+        document.querySelector('.bottomPart').style.display='none';
+        document.querySelector('.MobileShare').classList.add('showedMobile');
+        
+        document.querySelector('.shareIcon2').addEventListener('click', () => {
+          document.querySelector('.bottomPart').style.display='flex';
+          document.querySelector('.MobileShare').classList.remove('showedMobile');
+        });
+      }
+    });
+    
+    console.log(window.innerWidth);
+  </script>
+</body>
+</html>
